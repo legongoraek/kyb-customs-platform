@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import {
   AlertTriangle,
@@ -31,7 +31,7 @@ export function CaseDetailPage() {
   const [actionLoading, setActionLoading] = useState<string | null>(null);
   const [auditLogs, setAuditLogs] = useState<AuditLog[]>([]);
 
-  const loadCase = async () => {
+  const loadCase = useCallback(async () => {
     if (!id) return;
 
     try {
@@ -43,11 +43,11 @@ export function CaseDetailPage() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [id]);
 
   useEffect(() => {
     loadCase();
-  }, [id]);
+  }, [loadCase]);
 
   const handleAddDocument = async (payload: AddDocumentMetadataPayload) => {
     if (!id) return;
