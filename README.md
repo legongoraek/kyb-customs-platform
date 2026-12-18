@@ -7,12 +7,12 @@ Prueba técnica / case study de una plataforma KYB para comercio exterior mexica
 ## Demo desplegada
 
 - **Case study público:** https://kyb-customs-platform.vercel.app/
-- **Demo operativa:** https://kyb-customs-platform.vercel.app/app
-- **Backend / API:** https://kyb-customs-platform.onrender.com
+- **Demo operativa:** https://kyb-customs-platform.vercel.app/app (en pausa: requiere el backend)
+- **Backend / API:** `kyb-customs-platform.onrender.com` (suspendido)
 - **Repositorio:** https://github.com/legongoraek/kyb-customs-platform
 - **Autor:** Luis Enrique Góngora Ek — https://www.legongoraek.me/
 
-> Nota: el backend está desplegado en Render (plan gratuito), por lo que puede tardar unos segundos en despertar tras periodos de inactividad. La demo operativa ejecuta `wakeUpBackend()` al cargar.
+> Nota: el backend en Render (plan gratuito) está suspendido, así que la demo operativa no puede crear ni consultar expedientes. El case study público sigue disponible y el código se puede ejecutar en local con las instrucciones de este README.
 
 ## Arquitectura
 
@@ -195,7 +195,7 @@ npm run build
 ### Backend
 
 - Plataforma: Render
-- URL: https://kyb-customs-platform.onrender.com
+- URL: `kyb-customs-platform.onrender.com` (suspendido)
 - Comando build: `npm run build`
 - Comando arranque: `npm start`
 - Entry point: `dist/server.js`
