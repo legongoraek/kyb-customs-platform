@@ -35,5 +35,5 @@ This repository is a technical demonstration, not a production SaaS product. It 
 ## Public surfaces
 
 - Case-study landing page: https://kyb-customs-platform.vercel.app/
-- Operational demo: https://kyb-customs-platform.vercel.app/app
+- Operational demo (paused; screenshots with fictitious data): https://kyb-customs-platform.vercel.app/app
 - Source code: https://github.com/legongoraek/kyb-customs-platform

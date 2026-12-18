@@ -7,7 +7,7 @@ Prueba técnica / case study de una plataforma KYB para comercio exterior mexica
 ## Demo desplegada
 
 - **Case study público:** https://kyb-customs-platform.vercel.app/
-- **Demo operativa:** https://kyb-customs-platform.vercel.app/app (en pausa: requiere el backend)
+- **Demo operativa:** https://kyb-customs-platform.vercel.app/app (en pausa: muestra capturas con datos ficticios; con `VITE_LIVE_DEMO=true` vuelve a la demo interactiva)
 - **Backend / API:** `kyb-customs-platform.onrender.com` (suspendido)
 - **Repositorio:** https://github.com/legongoraek/kyb-customs-platform
 - **Autor:** Luis Enrique Góngora Ek — https://www.legongoraek.me/
@@ -132,6 +132,7 @@ FRONTEND_URL=http://localhost:5173
 ```env
 VITE_API_URL=http://localhost:4000
 VITE_SITE_URL=http://localhost:5173
+VITE_LIVE_DEMO=true
 ```
 
 `VITE_SITE_URL` es opcional en producción; si no existe, el frontend utiliza el dominio público de Vercel como fallback canonical.
@@ -190,7 +191,7 @@ npm run build
 - Demo: https://kyb-customs-platform.vercel.app/app
 - Comando build: `npm run build`
 - Carpeta de salida: `dist/`
-- Variables: `VITE_API_URL`, `VITE_SITE_URL` (opcional)
+- Variables: `VITE_API_URL`, `VITE_SITE_URL` (opcional), `VITE_LIVE_DEMO` (`true` para servir la demo interactiva; si falta, `/app` muestra capturas)
 
 ### Backend
 
