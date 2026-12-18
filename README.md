@@ -60,7 +60,8 @@ La landing pública incluye una capa orientada tanto a buscadores tradicionales 
 - `sitemap.xml` limitado a la ruta pública;
 - `llms.txt` con propósito, autoría, capacidades verificables, stack y limitaciones;
 - `noindex, nofollow` para la demo operativa;
-- validador automatizado `npm run seo:check`.
+- validador automatizado `npm run seo:check`;
+- portada prerenderizada al compilar: `npm run build` genera un paquete SSR (`src/entry-server.tsx`) y `scripts/prerender.mjs` escribe el HTML completo y el JSON-LD en `dist/index.html`, para que los rastreadores que no ejecutan JavaScript lean todo el contenido. El resto de rutas usa el shell vacío `dist/spa.html` (ver `vercel.json`).
 
 El origen canonical por defecto es `https://kyb-customs-platform.vercel.app`. Para un dominio futuro se puede definir:
 
