@@ -10,6 +10,7 @@ import {
   UserRound,
 } from "lucide-react";
 import { Seo } from "../components/Seo";
+import { demoLinkLabel } from "../config/demo";
 
 const title = "KYB Customs Platform | Prueba técnica de KYB para comercio exterior";
 const description =
@@ -125,7 +126,7 @@ export function LandingPage() {
               to="/app"
               className="inline-flex items-center gap-2 rounded-xl bg-slate-900 px-4 py-2 text-sm font-bold text-white"
             >
-              Ver demo <ArrowRight size={16} />
+              {demoLinkLabel} <ArrowRight size={16} />
             </Link>
           </div>
         </div>
@@ -150,7 +151,7 @@ export function LandingPage() {
                   to="/app"
                   className="inline-flex items-center gap-2 rounded-2xl bg-slate-900 px-5 py-3 font-bold text-white hover:bg-slate-800"
                 >
-                  Abrir demo <ArrowRight size={18} />
+                  {demoLinkLabel} <ArrowRight size={18} />
                 </Link>
                 <a
                   href="https://github.com/legongoraek/kyb-customs-platform"
@@ -301,7 +302,7 @@ export function LandingPage() {
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
           <p>KYB Customs Platform · Prueba técnica demostrativa.</p>
           <Link to="/app" className="font-semibold text-slate-600 hover:text-slate-900">
-            Abrir demo
+            {demoLinkLabel}
           </Link>
         </div>
       </footer>

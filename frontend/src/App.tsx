@@ -7,6 +7,8 @@ import { CaseDetailPage } from "./pages/CaseDetailPage";
 import { SatImportLogsPage } from "./pages/SatImportLogsPage";
 import { ErrorPage } from "./pages/ErrorPage";
 import { LandingPage } from "./pages/LandingPage";
+import { DemoGalleryPage } from "./pages/DemoGalleryPage";
+import { liveDemo } from "./config/demo";
 
 function LegacyCaseRedirect() {
   const { id } = useParams();
@@ -21,7 +23,8 @@ const router = createBrowserRouter([
   },
   {
     path: "/app",
-    element: <Layout />,
+    // Sin backend, /app y sus subrutas muestran la galería de capturas.
+    element: liveDemo ? <Layout /> : <DemoGalleryPage />,
     errorElement: <ErrorPage />,
     children: [
       {
