@@ -1,9 +1,10 @@
 {
   "rewrites": [
-    {
-      "source": "/((?!assets/|favicon.ico|robots.txt|sitemap.xml|llms.txt|manifest.json|vite.svg|manifest.webmanifest).*)",
-      "destination": "/spa.html"
-    }
+    { "source": "/app", "destination": "/spa.html" },
+    { "source": "/app/cases/:id", "destination": "/spa.html" },
+    { "source": "/app/sat/imports", "destination": "/spa.html" },
+    { "source": "/cases/:id", "destination": "/spa.html" },
+    { "source": "/sat/imports", "destination": "/spa.html" }
   ],
   "headers": [
     {
