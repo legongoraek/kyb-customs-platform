@@ -101,13 +101,13 @@ export function LandingPage() {
                   Ver código
                 </a>
               </div>
-              <p className="mt-6 max-w-2xl text-sm leading-6 text-slate-500">
+              <p className="mt-6 max-w-2xl text-sm leading-6 text-slate-600">
                 Este proyecto muestra trabajo de ingeniería y no se presenta como un SaaS comercial, una certificación de cumplimiento ni un servicio oficial del SAT.
               </p>
             </div>
 
             <aside className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-              <p className="text-sm font-bold uppercase tracking-[0.2em] text-slate-500">Alcance implementado</p>
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-slate-600">Alcance implementado</p>
               <dl className="mt-6 space-y-5">
                 {[
                   ["Frontend", "React + Vite + TypeScript"],
@@ -116,7 +116,7 @@ export function LandingPage() {
                   ["Auditoría", "Evidencia y bitácora de decisiones"],
                 ].map(([term, detail]) => (
                   <div key={term} className="border-b border-slate-200 pb-5 last:border-0 last:pb-0">
-                    <dt className="text-sm font-semibold text-slate-500">{term}</dt>
+                    <dt className="text-sm font-semibold text-slate-600">{term}</dt>
                     <dd className="mt-1 font-bold text-slate-900">{detail}</dd>
                   </div>
                 ))}
@@ -127,7 +127,7 @@ export function LandingPage() {
 
         <section className="mx-auto max-w-7xl px-5 py-20" aria-labelledby="implementacion">
           <div className="max-w-3xl">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-slate-500">Qué construí</p>
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-slate-600">Qué construí</p>
             <h2 id="implementacion" className="mt-3 text-3xl font-black text-slate-900 sm:text-4xl">
               Un flujo KYB demostrativo con reglas visibles y auditables
             </h2>
@@ -149,13 +149,13 @@ export function LandingPage() {
 
         <section className="border-y border-slate-200 bg-slate-100">
           <div className="mx-auto max-w-7xl px-5 py-20">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-slate-500">Cómo funciona</p>
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-slate-600">Cómo funciona</p>
             <h2 className="mt-3 text-3xl font-black text-slate-900">Flujo funcional del caso KYB</h2>
             <ol className="mt-10 grid gap-4 md:grid-cols-5">
               {["Crear expediente", "Registrar evidencia", "Validar documentos y RFC", "Calcular riesgo", "Revisar clasificación y auditoría"].map(
                 (step, index) => (
                   <li key={step} className="rounded-2xl border border-slate-200 bg-white p-5">
-                    <span className="text-sm font-black text-slate-400">0{index + 1}</span>
+                    <span className="text-sm font-black text-slate-500">0{index + 1}</span>
                     <p className="mt-3 font-bold text-slate-900">{step}</p>
                   </li>
                 ),
@@ -187,7 +187,7 @@ export function LandingPage() {
 
         <section className="border-y border-slate-200 bg-white">
           <div className="mx-auto max-w-4xl px-5 py-20">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-slate-500">Preguntas frecuentes</p>
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-slate-600">Preguntas frecuentes</p>
             <h2 className="mt-3 text-3xl font-black text-slate-900">Contexto del proyecto</h2>
             <div className="mt-8 space-y-4">
               {faqItems.map((item) => (
@@ -203,7 +203,7 @@ export function LandingPage() {
         <section className="mx-auto max-w-7xl px-5 py-20">
           <div className="grid gap-8 rounded-3xl border border-slate-200 bg-slate-100 p-8 lg:grid-cols-[1fr_auto] lg:items-center">
             <div>
-              <div className="flex items-center gap-3 text-slate-500">
+              <div className="flex items-center gap-3 text-slate-600">
                 <UserRound size={24} />
                 <span className="text-sm font-bold uppercase tracking-[0.2em]">Autor</span>
               </div>
@@ -235,7 +235,7 @@ export function LandingPage() {
       </main>
 
       <footer className="border-t border-slate-200 bg-white">
-        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-8 text-sm text-slate-500 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-5 py-8 text-sm text-slate-600 sm:flex-row sm:items-center sm:justify-between">
           <p>KYB Customs Platform · Prueba técnica demostrativa.</p>
           <Link to="/app" className="font-semibold text-slate-600 hover:text-slate-900">
             {demoLinkLabel}
