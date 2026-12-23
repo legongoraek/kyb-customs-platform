@@ -1,4 +1,4 @@
-import * as cheerio from "cheerio";
+import { extractReadableTextFromHtml } from "./htmlText";
 import { satImportRepository } from "./sat.import.repository";
 import { SAT_IMPORT_SOURCES, SatImportSource } from "./sat.import.sources";
 
@@ -15,14 +15,6 @@ const extractRfcsFromText = (text: string) => {
   const matches = text.toUpperCase().match(RFC_REGEX) || [];
 
   return Array.from(new Set(matches));
-};
-
-const extractReadableTextFromHtml = (html: string) => {
-  const $ = cheerio.load(html);
-
-  $("script, style, noscript").remove();
-
-  return $("body").text();
 };
 
 const buildRawData = (input: {
