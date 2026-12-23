@@ -1,40 +1,7 @@
 "use strict";
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    var desc = Object.getOwnPropertyDescriptor(m, k);
-    if (!desc || ("get" in desc ? !m.__esModule : desc.writable || desc.configurable)) {
-      desc = { enumerable: true, get: function() { return m[k]; } };
-    }
-    Object.defineProperty(o, k2, desc);
-}) : (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-}));
-var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
-    Object.defineProperty(o, "default", { enumerable: true, value: v });
-}) : function(o, v) {
-    o["default"] = v;
-});
-var __importStar = (this && this.__importStar) || (function () {
-    var ownKeys = function(o) {
-        ownKeys = Object.getOwnPropertyNames || function (o) {
-            var ar = [];
-            for (var k in o) if (Object.prototype.hasOwnProperty.call(o, k)) ar[ar.length] = k;
-            return ar;
-        };
-        return ownKeys(o);
-    };
-    return function (mod) {
-        if (mod && mod.__esModule) return mod;
-        var result = {};
-        if (mod != null) for (var k = ownKeys(mod), i = 0; i < k.length; i++) if (k[i] !== "default") __createBinding(result, mod, k[i]);
-        __setModuleDefault(result, mod);
-        return result;
-    };
-})();
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.satImportService = void 0;
-const cheerio = __importStar(require("cheerio"));
+const htmlText_1 = require("./htmlText");
 const sat_import_repository_1 = require("./sat.import.repository");
 const sat_import_sources_1 = require("./sat.import.sources");
 const RFC_REGEX = /\b[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}\b/g;
@@ -47,11 +14,6 @@ const normalizeText = (value) => {
 const extractRfcsFromText = (text) => {
     const matches = text.toUpperCase().match(RFC_REGEX) || [];
     return Array.from(new Set(matches));
-};
-const extractReadableTextFromHtml = (html) => {
-    const $ = cheerio.load(html);
-    $("script, style, noscript").remove();
-    return $("body").text();
 };
 const buildRawData = (input) => {
     return {
@@ -96,7 +58,7 @@ const importFromSource = async (source) => {
         const contentType = response.headers.get("content-type") || "";
         const rawContent = await response.text();
         const readableText = contentType.includes("html")
-            ? extractReadableTextFromHtml(rawContent)
+            ? (0, htmlText_1.extractReadableTextFromHtml)(rawContent)
             : rawContent;
         const rfcs = extractRfcsFromText(readableText);
         for (const rfc of rfcs) {
