@@ -41,11 +41,11 @@ exports.satService = {
                         rfcSearched: rfc,
                         checkedAt: new Date().toISOString(),
                         result: "no_match",
+                        // La lista del artículo 69 se importa solo para personas morales (RFC de 12).
                         sourcesChecked: [
-                            "SAT_ART_69",
-                            "SAT_ART_69B",
-                            "SAT_ART_69B_BIS",
-                            "SAT_ART_49_BIS",
+                            ...(rfc.length === 12 ? [sat_constants_1.SAT_SOURCES.ART_69] : []),
+                            sat_constants_1.SAT_SOURCES.ART_69B,
+                            sat_constants_1.SAT_SOURCES.ART_69B_BIS,
                         ],
                         sourceTable: "sat_list_entries",
                         evidenceTable: "sat_list_checks",

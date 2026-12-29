@@ -21,22 +21,18 @@ URL:
 
 https://www.sat.gob.mx/minisitio/DatosAbiertos/contribuyentes_publicados.html
 
-Uso dentro de la plataforma:
+`POST /api/kyb-cases/sat/import` descarga los CSV enlazados en esa página (direcciones en `sat.import.sources.ts`):
 
-- Artículo 69 CFF
-- Artículo 69-B CFF
-- Artículo 69-B Bis CFF
+| Fuente | Archivos | `list_type` |
+|---|---|---|
+| Artículo 69 CFF | Firmes, Exigibles, No localizados, Cancelados, Sentencias | uno por archivo |
+| Artículo 69-B CFF | Listado completo | `presuntos`, `definitivos`, `desvirtuados` o `sentencias_favorables` |
+| Artículo 69-B Bis CFF | Definitivos | `definitivos` |
 
-### Consulta pública de contribuyentes incumplidos
-
-URL:
-
-https://wwwmat.sat.gob.mx/consultas/11981/consulta-la-relacion-de-contribuyentes-incumplidos
-
-Uso dentro de la plataforma:
-
-- Artículo 69 CFF
-- Contribuyentes con adeudos firmes, exigibles, no localizados, cancelados, con sentencia condenatoria por delito fiscal o con créditos fiscales condonados.
+- Del artículo 69 solo se importan personas morales (RFC de 12 caracteres). Para una persona física, "sin coincidencias" no cubre ese artículo.
+- No se importan condonados, reducciones, sellos digitales sin efectos ni entes públicos omisos.
+- Cada importación sustituye la anterior del mismo archivo. Si un archivo falla o llega sin RFC, se conserva lo que había y queda registrado como `failed`.
+- La consulta `wwwmat.sat.gob.mx/consultas/11981` ya no existe (404).
 
 ### Consulta pública de operaciones presuntamente inexistentes
 
@@ -79,4 +75,4 @@ Para este MVP, la consulta de riesgo no depende de mocks en memoria.
 
 El servicio consulta `sat_list_entries`, una tabla normalizada que representa entradas provenientes de fuentes públicas SAT. Cada revisión real ejecutada por la plataforma se registra en `sat_list_checks`.
 
-El archivo `seed_sat_list_entries.sql` contiene registros de demostración con estructura auditable para validar el flujo KYB. La importación automática de archivos oficiales SAT puede agregarse posteriormente mediante un job programado.
+El archivo `seed_sat_list_entries.sql` contiene registros de demostración con estructura auditable para validar el flujo KYB. La importación de los archivos oficiales no los borra.

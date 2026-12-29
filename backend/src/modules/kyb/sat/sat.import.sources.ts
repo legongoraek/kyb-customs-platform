@@ -1,55 +1,49 @@
+export const SAT_OPEN_DATA_URL =
+  "https://www.sat.gob.mx/minisitio/DatosAbiertos/contribuyentes_publicados.html";
+
+// Archivos enlazados desde SAT_OPEN_DATA_URL. Si alguno cambia de lugar, buscar ahí el enlace nuevo.
+const FILES =
+  "https://wu1agsprosta001.blob.core.windows.net/agsc-publicaciones/Datos_abiertos";
+
 export type SatImportSource = {
   source: string;
   sourceName: string;
   sourceUrl: string;
-  listType: string;
-  situation: string;
-  riskLevel: "review" | "critical";
+  /** null: cada renglón indica su situación. */
+  listType: string | null;
   article: string;
+  /** Omite personas físicas: el artículo 69 publica unas 370 mil. */
+  companiesOnly?: boolean;
 };
 
+const article69 = (name: string, listType: string, file: string): SatImportSource => ({
+  source: "SAT_ART_69",
+  sourceName: `SAT Datos Abiertos - Artículo 69: ${name}`,
+  sourceUrl: `${FILES}/Documents_AGR/${file}`,
+  listType,
+  article: "69",
+  companiesOnly: true,
+});
+
 export const SAT_IMPORT_SOURCES: SatImportSource[] = [
-  {
-    source: "SAT_ART_69",
-    sourceName: "SAT - Contribuyentes incumplidos",
-    sourceUrl:
-      "https://wwwmat.sat.gob.mx/consultas/11981/consulta-la-relacion-de-contribuyentes-incumplidos",
-    listType: "incumplidos",
-    situation:
-      "Contribuyente localizado en consulta pública de contribuyentes incumplidos.",
-    riskLevel: "review",
-    article: "69",
-  },
+  article69("Firmes", "firmes", "Firmes.csv"),
+  article69("Exigibles", "exigibles", "Exigibles.csv"),
+  article69("No localizados", "no_localizados", "No_localizados.csv"),
+  article69("Cancelados", "cancelados", "Cancelados.csv"),
+  article69("Sentencias", "sentencias", "Sentencias.csv"),
   {
     source: "SAT_ART_69B",
-    sourceName: "SAT - Operaciones presuntamente inexistentes",
-    sourceUrl:
-      "https://wwwmat.sat.gob.mx/consultas/76674/consulta-la-relacion-de-contribuyentes-con-operaciones-presuntamente-inexistentes",
-    listType: "presuntos",
-    situation:
-      "Contribuyente localizado en consulta pública de operaciones presuntamente inexistentes.",
-    riskLevel: "review",
+    sourceName: "SAT Datos Abiertos - Artículo 69-B: listado completo",
+    sourceUrl: `${FILES}/Documents_AGAFF/Listado_completo_69-B.csv`,
+    listType: null,
     article: "69-B",
   },
   {
+    // Solo definitivos: toda coincidencia de esta fuente bloquea la aprobación.
     source: "SAT_ART_69B_BIS",
-    sourceName: "SAT Datos Abiertos - Contribuyentes publicados",
-    sourceUrl:
-      "https://www.sat.gob.mx/minisitio/DatosAbiertos/contribuyentes_publicados.html",
-    listType: "publicados",
-    situation:
-      "Contribuyente localizado en datos abiertos SAT de contribuyentes publicados.",
-    riskLevel: "critical",
+    sourceName: "SAT Datos Abiertos - Artículo 69-B Bis: definitivos",
+    sourceUrl: `${FILES}/Documents_AGGC/Listado_69_B_Bis_Definitivo.csv`,
+    listType: "definitivos",
     article: "69-B Bis",
-  },
-  {
-    source: "SAT_ART_49_BIS",
-    sourceName: "SAT PLD - Obligaciones",
-    sourceUrl: "https://sppld.sat.gob.mx/pld/interiores/obligaciones.html",
-    listType: "fuente_publica_contextual",
-    situation:
-      "Fuente pública contextual utilizada para justificar revisión preventiva.",
-    riskLevel: "review",
-    article: "49 Bis",
   },
 ];
