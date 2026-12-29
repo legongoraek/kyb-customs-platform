@@ -32,9 +32,10 @@ exports.satRepository = {
         source,
         result,
         reference_url,
-        raw_match
+        raw_match,
+        checked_at
       )
-      values ($1, $2, $3, $4, $5, $6)
+      values ($1, $2, $3, $4, $5, $6, $7)
       returning *
       `, [
             input.caseId,
@@ -43,6 +44,7 @@ exports.satRepository = {
             input.result,
             input.referenceUrl,
             JSON.stringify(input.rawMatch || {}),
+            input.checkedAt,
         ]);
         return result.rows[0];
     },

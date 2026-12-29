@@ -14,6 +14,9 @@ const REQUIRED_DOCUMENTS = [
   KYB_DOCUMENT_TYPES.MANIFESTACION_BAJO_PROTESTA,
 ];
 
+// Las filas antiguas de una misma revisión se guardaron con instantes distintos.
+const SAME_SAT_REVIEW_MS = 5_000;
+
 const normalizeText = (value?: string | null) => {
   return (value || "")
     .trim()
@@ -348,7 +351,13 @@ export const calculateKybRisk = (kybCase: KybCase) => {
         );
       }
 
-      const satMatches = satChecks.filter((check) => check.result === "match");
+      // Las revisiones anteriores se conservan como evidencia, pero ya no suman.
+      const satMatches = satChecks.filter(
+        (check) =>
+          check.result === "match" &&
+          latestCheckDate - new Date(check.checkedAt).getTime() <=
+            SAME_SAT_REVIEW_MS
+      );
 
       for (const check of satMatches) {
         const rawMatch = check.rawMatch || {};

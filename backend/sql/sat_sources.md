@@ -29,7 +29,9 @@ https://www.sat.gob.mx/minisitio/DatosAbiertos/contribuyentes_publicados.html
 | Artículo 69-B CFF | Listado completo | `presuntos`, `definitivos`, `desvirtuados` o `sentencias_favorables` |
 | Artículo 69-B Bis CFF | Definitivos | `definitivos` |
 
-- Del artículo 69 solo se importan personas morales (RFC de 12 caracteres). Para una persona física, "sin coincidencias" no cubre ese artículo.
+- Del artículo 69 solo se importan personas morales (RFC de 12 caracteres). La API solo acepta expedientes de personas morales.
+- Una coincidencia crítica (69-B definitivo o 69-B Bis) da `high_risk`. Una coincidencia para revisión suma 40 puntos y da `review_required`; con otra lista u otros factores puede llegar a `high_risk` (60 o más).
+- El riesgo usa solo la última revisión SAT; las anteriores quedan como evidencia.
 - No se importan condonados, reducciones, sellos digitales sin efectos ni entes públicos omisos.
 - Cada importación sustituye la anterior del mismo archivo. Si un archivo falla o llega sin RFC, se conserva lo que había y queda registrado como `failed`.
 - La consulta `wwwmat.sat.gob.mx/consultas/11981` ya no existe (404).

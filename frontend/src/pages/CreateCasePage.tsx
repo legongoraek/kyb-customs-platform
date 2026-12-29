@@ -69,7 +69,9 @@ export function CreateCasePage() {
             <span className="text-sm font-semibold text-slate-700">RFC</span>
             <input
               required
-              maxLength={13}
+              maxLength={12}
+              pattern="[A-Za-zÑñ&]{3}[0-9]{6}[A-Za-z0-9]{3}"
+              title="RFC de persona moral: 3 letras, 6 números y 3 caracteres"
               value={form.rfc}
               onChange={(event) => updateField("rfc", event.target.value)}
               placeholder="ABC010101AB1"

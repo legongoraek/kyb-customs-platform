@@ -10,6 +10,8 @@ const REQUIRED_DOCUMENTS = [
     kyb_constants_1.KYB_DOCUMENT_TYPES.CONSTANCIA_SITUACION_FISCAL,
     kyb_constants_1.KYB_DOCUMENT_TYPES.MANIFESTACION_BAJO_PROTESTA,
 ];
+// Las filas antiguas de una misma revisión se guardaron con instantes distintos.
+const SAME_SAT_REVIEW_MS = 5000;
 const normalizeText = (value) => {
     return (value || "")
         .trim()
@@ -267,7 +269,10 @@ const calculateKybRisk = (kybCase) => {
                 },
             }));
         }
-        const satMatches = satChecks.filter((check) => check.result === "match");
+        // Las revisiones anteriores se conservan como evidencia, pero ya no suman.
+        const satMatches = satChecks.filter((check) => check.result === "match" &&
+            latestCheckDate - new Date(check.checkedAt).getTime() <=
+                SAME_SAT_REVIEW_MS);
         for (const check of satMatches) {
             const rawMatch = check.rawMatch || {};
             const source = String(rawMatch.source || check.source);

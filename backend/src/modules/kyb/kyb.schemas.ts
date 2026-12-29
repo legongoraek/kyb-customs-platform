@@ -4,9 +4,9 @@ import { KYB_DOCUMENT_TYPES } from "./kyb.constants";
 export const createKybCaseSchema = z.object({
   rfc: z
     .string()
-    .min(12, "RFC inválido")
-    .max(13, "RFC inválido")
-    .transform((value) => value.trim().toUpperCase()),
+    .trim()
+    .toUpperCase()
+    .regex(/^[A-ZÑ&]{3}\d{6}[A-Z0-9]{3}$/, "RFC de persona moral inválido"),
 
   legalName: z
     .string()
