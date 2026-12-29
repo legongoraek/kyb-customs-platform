@@ -89,6 +89,15 @@ const createCriticalSatCheck = (): SatListCheck => ({
   checkedAt: new Date().toISOString(),
 });
 
+const checkedNow = new Date().toISOString();
+
+const createReviewSatCheck = (source = "SAT_ART_69B"): SatListCheck => ({
+  ...createCriticalSatCheck(),
+  source,
+  rawMatch: { listType: "presuntos" },
+  checkedAt: checkedNow,
+});
+
 const createOldSatCheck = (): SatListCheck => ({
   ...createNoMatchSatCheck(),
   checkedAt: olderThanThreeMonths,
@@ -239,6 +248,57 @@ describe("calculateKybRisk", () => {
     expect(
       result.riskFactors.some((factor) => factor.code === "SAT_CRITICAL_MATCH")
     ).toBe(true);
+  });
+
+  it("una coincidencia SAT para revisión queda en review_required, no en high_risk", () => {
+    const result = calculateKybRisk(createCase({ satListChecks: [createReviewSatCheck()] }));
+
+    expect(result.decision).toBe("review_required");
+    expect(result.canApprove).toBe(false);
+  });
+
+  it("dos listas distintas para revisión suman hasta high_risk", () => {
+    const result = calculateKybRisk(
+      createCase({
+        satListChecks: [createReviewSatCheck("SAT_ART_69B"), createReviewSatCheck("SAT_ART_69")],
+      })
+    );
+
+    expect(result.decision).toBe("high_risk");
+  });
+
+  it("solo cuenta la última revisión SAT", () => {
+    const before = "2020-01-01T00:00:00.000Z";
+    const repeated = calculateKybRisk(
+      createCase({
+        satListChecks: [createReviewSatCheck(), { ...createReviewSatCheck(), checkedAt: before }],
+      })
+    );
+    const cleared = calculateKybRisk(
+      createCase({
+        satListChecks: [createNoMatchSatCheck(), { ...createCriticalSatCheck(), checkedAt: before }],
+      })
+    );
+
+    expect(repeated.decision).toBe("review_required");
+    expect(cleared.decision).toBe("safe");
+  });
+
+  it("no pierde un definitivo guardado instantes antes que otra coincidencia de la misma revisión", () => {
+    const result = calculateKybRisk(
+      createCase({
+        satListChecks: [
+          createReviewSatCheck("SAT_ART_69"),
+          {
+            ...createCriticalSatCheck(),
+            checkedAt: new Date(new Date(checkedNow).getTime() - 300).toISOString(),
+          },
+        ],
+      })
+    );
+
+    expect(result.decision).toBe("high_risk");
+    expect(result.riskFactors.some((factor) => factor.code === "SAT_CRITICAL_MATCH")).toBe(true);
   });
 
   it("returns review_required or higher when legal name has a material discrepancy", () => {

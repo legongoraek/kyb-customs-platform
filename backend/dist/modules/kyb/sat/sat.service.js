@@ -27,10 +27,13 @@ const getRiskLevelFromEntry = (entry) => {
 exports.satService = {
     async checkRfcAgainstSatLists(input) {
         const rfc = input.rfc.trim().toUpperCase();
+        // Igual para todas las filas: así se reconoce cuáles son de la misma revisión.
+        const checkedAt = new Date().toISOString();
         const entries = await sat_repository_1.satRepository.findEntriesByRfc(rfc);
         if (entries.length === 0) {
             const check = await sat_repository_1.satRepository.createSatListCheck({
                 caseId: input.caseId,
+                checkedAt,
                 rfcSearched: rfc,
                 source: "SAT_ALL",
                 result: "no_match",
@@ -39,7 +42,7 @@ exports.satService = {
                     entries: [],
                     audit: {
                         rfcSearched: rfc,
-                        checkedAt: new Date().toISOString(),
+                        checkedAt,
                         result: "no_match",
                         // La lista del artículo 69 se importa solo para personas morales (RFC de 12).
                         sourcesChecked: [
@@ -63,6 +66,7 @@ exports.satService = {
         for (const entry of entries) {
             const check = await sat_repository_1.satRepository.createSatListCheck({
                 caseId: input.caseId,
+                checkedAt,
                 rfcSearched: rfc,
                 source: entry.source,
                 result: "match",
@@ -80,7 +84,7 @@ exports.satService = {
                     rawData: entry.rawData || {},
                     audit: {
                         rfcSearched: rfc,
-                        checkedAt: new Date().toISOString(),
+                        checkedAt,
                         result: "match",
                         sourceTable: "sat_list_entries",
                         evidenceTable: "sat_list_checks",
