@@ -45,6 +45,22 @@ Notas:
 - Si el host es Supabase o `NODE_ENV=production`, la conexión usa SSL automáticamente.
 - `FRONTEND_URL` controla el origen permitido por CORS.
 
+## Base de datos
+
+Con `DATABASE_URL` definida, crea las tablas en una base vacía:
+
+```bash
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/schema.sql
+```
+
+Los registros SAT de demostración son opcionales:
+
+```bash
+psql "$DATABASE_URL" -v ON_ERROR_STOP=1 -f sql/seed_sat_list_entries.sql
+```
+
+En Supabase también puedes pegar cada archivo en el editor SQL. `schema.sql` no modifica tablas que ya existan.
+
 ## Scripts
 
 - `npm run dev`: inicia servidor en modo desarrollo con recarga.
