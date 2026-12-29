@@ -399,7 +399,7 @@ export const getSatSources = async (_req: Request, res: Response) => {
           "Una coincidencia en esta fuente incrementa el riesgo y requiere revisión humana.",
         kybRiskLevel: "review",
         referenceUrl:
-          "https://wwwmat.sat.gob.mx/consultas/11981/consulta-la-relacion-de-contribuyentes-incumplidos",
+          "https://www.sat.gob.mx/minisitio/DatosAbiertos/contribuyentes_publicados.html",
       },
       {
         source: "SAT_ART_69B",

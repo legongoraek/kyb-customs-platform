@@ -1,48 +1,6 @@
-import { extractReadableTextFromHtml } from "./htmlText";
+import { parseSatCsv } from "./sat.csv";
 import { satImportRepository } from "./sat.import.repository";
-import { SAT_IMPORT_SOURCES, SatImportSource } from "./sat.import.sources";
-
-const RFC_REGEX = /\b[A-ZÑ&]{3,4}\d{6}[A-Z0-9]{3}\b/g;
-
-const normalizeText = (value?: string | null) => {
-  return (value || "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toUpperCase();
-};
-
-const extractRfcsFromText = (text: string) => {
-  const matches = text.toUpperCase().match(RFC_REGEX) || [];
-
-  return Array.from(new Set(matches));
-};
-
-const buildRawData = (input: {
-  source: SatImportSource;
-  rfc: string;
-  importUrl: string;
-}) => {
-  return {
-    idioma: "es-MX",
-    tipo_registro: "entrada_importada_sat",
-    fuente_nombre: input.source.sourceName,
-    fuente_url: input.source.sourceUrl,
-    url_importada: input.importUrl,
-    articulo_cff: input.source.article,
-    tipo_listado: input.source.listType,
-    descripcion:
-      "Registro importado automáticamente desde una fuente pública SAT configurada en la plataforma.",
-    criterio_riesgo:
-      input.source.riskLevel === "critical"
-        ? "Coincidencia crítica. El expediente debe clasificarse como high_risk y bloquear aprobación."
-        : "Coincidencia que requiere revisión. El expediente debe incrementar riesgo y requerir revisión humana.",
-    nivel_riesgo_kyb: input.source.riskLevel,
-    fecha_importacion: new Date().toISOString(),
-    rfc_detectado: input.rfc,
-    nota:
-      "La importación automática extrae RFCs detectados en contenido público SAT y los normaliza en sat_list_entries para consultas auditables.",
-  };
-};
+import { SAT_IMPORT_SOURCES, SAT_OPEN_DATA_URL, type SatImportSource } from "./sat.import.sources";
 
 const importFromSource = async (source: SatImportSource) => {
   const importLog = await satImportRepository.createImportLog({
@@ -52,7 +10,6 @@ const importFromSource = async (source: SatImportSource) => {
     metadata: {
       article: source.article,
       listType: source.listType,
-      riskLevel: source.riskLevel,
     },
   });
 
@@ -61,7 +18,7 @@ const importFromSource = async (source: SatImportSource) => {
       headers: {
         "User-Agent":
           "KYB-Customs-Platform/1.0 (+https://kyb-customs-platform.vercel.app)",
-        Accept: "text/html,text/plain,application/json,*/*",
+        Accept: "text/csv,*/*",
       },
     });
 
@@ -70,38 +27,19 @@ const importFromSource = async (source: SatImportSource) => {
     }
 
     const contentType = response.headers.get("content-type") || "";
-    const rawContent = await response.text();
+    // Los CSV del SAT vienen en Windows-1252, no en UTF-8.
+    const text = new TextDecoder("windows-1252").decode(await response.arrayBuffer());
+    const entries = parseSatCsv(source, text);
 
-    const readableText = contentType.includes("html")
-      ? extractReadableTextFromHtml(rawContent)
-      : rawContent;
-
-    const rfcs = extractRfcsFromText(readableText);
-
-    for (const rfc of rfcs) {
-      await satImportRepository.upsertSatEntry({
-        rfc,
-        legalName: undefined,
-        source: source.source,
-        listType: source.listType,
-        situation: source.situation,
-        referenceUrl: source.sourceUrl,
-        publishedAt: undefined,
-        rawData: buildRawData({
-          source,
-          rfc,
-          importUrl: source.sourceUrl,
-        }),
-      });
-    }
+    await satImportRepository.replaceSatEntries(source.sourceUrl, entries);
 
     await satImportRepository.finishImportLog({
       id: importLog.id,
       status: "success",
-      importedCount: rfcs.length,
+      importedCount: entries.length,
       metadata: {
         contentType,
-        detectedRfcs: rfcs.length,
+        detectedRfcs: entries.length,
       },
     });
 
@@ -109,8 +47,8 @@ const importFromSource = async (source: SatImportSource) => {
       source: source.source,
       sourceName: source.sourceName,
       status: "success" as const,
-      importedCount: rfcs.length,
-      referenceUrl: source.sourceUrl,
+      importedCount: entries.length,
+      referenceUrl: SAT_OPEN_DATA_URL,
     };
   } catch (error) {
     const message =
@@ -128,22 +66,32 @@ const importFromSource = async (source: SatImportSource) => {
       sourceName: source.sourceName,
       status: "failed" as const,
       importedCount: 0,
-      referenceUrl: source.sourceUrl,
+      referenceUrl: SAT_OPEN_DATA_URL,
       error: message,
     };
   }
 };
 
+const importEverySource = async () => {
+  const results = [];
+
+  for (const source of SAT_IMPORT_SOURCES) {
+    results.push(await importFromSource(source));
+  }
+
+  return results;
+};
+
+let running: ReturnType<typeof importEverySource> | undefined;
+
 export const satImportService = {
-  async importAllSources() {
-    const results = [];
+  // Son unos 50 MB de archivos: dos peticiones a la vez comparten la misma importación.
+  importAllSources() {
+    running ??= importEverySource().finally(() => {
+      running = undefined;
+    });
 
-    for (const source of SAT_IMPORT_SOURCES) {
-      const result = await importFromSource(source);
-      results.push(result);
-    }
-
-    return results;
+    return running;
   },
 
   async getImportLogs() {

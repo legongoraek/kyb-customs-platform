@@ -342,7 +342,7 @@ const getSatSources = async (_req, res) => {
                 description: "Consulta pública del SAT para conocer RFC, nombre, denominación o razón social de contribuyentes con adeudos firmes, exigibles, no localizados, cancelados, con sentencia condenatoria por delito fiscal o con créditos fiscales condonados.",
                 riskUse: "Una coincidencia en esta fuente incrementa el riesgo y requiere revisión humana.",
                 kybRiskLevel: "review",
-                referenceUrl: "https://wwwmat.sat.gob.mx/consultas/11981/consulta-la-relacion-de-contribuyentes-incumplidos",
+                referenceUrl: "https://www.sat.gob.mx/minisitio/DatosAbiertos/contribuyentes_publicados.html",
             },
             {
                 source: "SAT_ART_69B",
